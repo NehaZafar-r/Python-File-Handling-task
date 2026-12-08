@@ -1,0 +1,98 @@
+#1
+with open("college.txt", "w") as file:
+    file.write(f"College Name: {college_name}\n")
+    file.write(f"Department: {department}\n")
+    file.write(f"Year of Study: {year_of_study}\n")
+
+#2
+
+# Open the file in read mode
+with open("college.txt", "r") as file:
+    content = file.read()
+
+# Display the content in lowercase
+print(content.lower())
+
+#3
+#with WRITELINE method
+
+# Create a file and write 10 city names
+with open("cities.txt", "w") as file:
+    cities = [
+        "Delhi\n",
+        "Mumbai\n",
+        "Bengaluru\n",
+        "Chennai\n",
+        "Kolkata\n",
+        "Hyderabad\n",
+        "Pune\n",
+        "Jaipur\n",
+        "Lucknow\n",
+        "Ahmedabad\n"
+    ]
+
+    file.writelines(cities)
+
+#4
+# Open the file in read mode
+with open("cities.txt", "r") as file:
+    lines = file.readlines()
+
+# Count the number of lines
+count = len(lines)
+
+# Display the result
+print("Number of lines in the file:", count)
+
+
+#5
+
+# Create a file and write five numbers
+with open("numbers.txt", "w") as file:
+    numbers = ["1\n", "22\n", "35\n", "40\n", "80\n"]
+    file.writelines(numbers)
+
+# Read the numbers and calculate their sum
+with open("numbers.txt", "r") as file:
+    sum = 0
+    for num in file:
+        sum += int(num)
+
+# Display the sum
+print("Sum of five numbers:", sum)
+
+
+#6
+with open("words.txt", "r") as file:
+
+for line in file:
+    words = line.split()
+    for word in words:
+        if word.startswith('A') or word.startswith('a'):
+            print(word)
+
+#7
+# Create a file and store five shopping items
+with open("shopping.txt", "w") as file:
+    file.writelines(["Milk\n", "Bread\n", "Rice\n", "Sugar\n", "Apples\n"])
+
+# Add three more items without deleting existing content
+with open("shopping.txt", "a") as file:
+    file.writelines(["Eggs\n", "Butter\n", "Biscuits\n"])
+
+print("Shopping items added successfully.")
+
+
+#8
+# Read numbers from the file
+with open("numbers.txt", "r") as file:
+    numbers = file.read().split()
+
+# Convert strings into integers
+numbers = [int(num) for num in numbers]
+
+# Find the smallest number
+smallest = min(numbers)
+
+print("Smallest number:", smallest)
+
